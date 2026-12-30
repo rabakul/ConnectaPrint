@@ -150,14 +150,104 @@ h1 em{font-style:italic;font-weight:400}
 @media (max-width:560px){.cats,.packs,.flow{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.art .d{animation:none}html{scroll-behavior:auto}.pack{transition:none}}
 </style>
+
+<style id="store-css">
+.stbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--bg);font:700 15px/1 var(--sans);padding:14px 22px;border-radius:3px;border:0;cursor:pointer;text-decoration:none}
+.stbtn:hover{background:var(--mag);color:#fff}
+.stbtn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.stbtn.line:hover{background:var(--ink);color:var(--bg)}
+.stbtn[disabled]{opacity:.5;cursor:not-allowed}
+.st-place{display:flex;width:100%;margin-top:10px;background:#fff;color:#14110f;font:800 13px/1 inherit;padding:12px;border:0;border-radius:12px;cursor:pointer;justify-content:center;gap:6px}
+.st-place:hover{background:#d9f1f2}
+.stov{position:fixed;inset:0;z-index:60;background:rgba(10,9,8,.7);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.stov.on{display:flex}
+.stcard{background:var(--surface);color:var(--ink);width:100%;max-width:760px;border:1px solid var(--line);border-radius:8px;padding:28px;position:relative;margin:auto 0}
+.stcard h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;margin:0 0 6px}
+.stcard h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;font-weight:700}
+.stx{position:absolute;right:14px;top:12px;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--muted);padding:6px 10px}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stgrid .full{grid-column:1/-1}
+.stf label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.stf input,.stf select,.stf textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;box-sizing:border-box}
+.stf input:focus,.stf select:focus,.stf textarea:focus{outline:3px solid var(--mag);outline-offset:1px}
+.stf .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.stf.bad input,.stf.bad textarea{border-color:var(--mag)}
+.stf .err{display:none;color:var(--mag);font-size:12.5px;margin-top:4px;font-weight:600}
+.stf.bad .err{display:block}
+.stopt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.stopt input{margin-top:4px;accent-color:var(--mag)}
+.stopt b{display:block;font-size:15px}.stopt span{font-size:13px;color:var(--muted)}
+.stopt.off{opacity:.5;cursor:not-allowed}
+.stopt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.stsum{width:100%;border-collapse:collapse;font-size:14.5px}
+.stsum td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stsum td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.stsum small{display:block;color:var(--muted);font-size:12.5px}
+.stsum tr.tot td{font-weight:800;font-size:17px;border-bottom:0;padding-top:12px}
+.stnote{background:var(--tint);border-left:3px solid var(--mag);padding:10px 14px;font-size:14px;margin:12px 0;border-radius:2px}
+.stchk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:18px 0}
+.stchk input{margin-top:4px;accent-color:var(--mag)}
+.stchk a,.stlinks button{color:inherit;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit;padding:0}
+.stacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stok{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:28px;margin-bottom:14px}
+.stno{font-family:var(--serif);font-size:30px;letter-spacing:.02em;margin:4px 0 12px;word-break:break-all}
+.sttl{list-style:none;margin:16px 0;padding:0}
+.sttl li{display:flex;gap:12px;align-items:center;padding:8px 0;font-size:15px;color:var(--muted)}
+.sttl li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}
+.sttl li.done{color:var(--ink)}.sttl li.done::before{background:var(--ink);border-color:var(--ink)}
+.sttl li.now{color:var(--ink);font-weight:700}.sttl li.now::before{background:var(--mag);border-color:var(--mag)}
+.sttrack{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;max-width:820px}
+#tkres{margin-top:22px;max-width:640px}
+.stlinks{display:flex;flex-wrap:wrap;gap:6px 20px;padding:0 24px 24px;font-size:14px}
+.stpol p,.stpol li{font-size:15px;line-height:1.6}
+.stdraft{background:#fff3c4;color:#14110f;font-size:13px;font-weight:700;padding:8px 12px;border-radius:3px;margin:12px 0 4px}
+@media (max-width:640px){.stcard{padding:22px 16px}.stgrid{grid-template-columns:1fr}.sttrack{grid-template-columns:1fr}}
+</style>
+<style id="design-css">
+.dsov{position:fixed;inset:0;z-index:70;background:var(--bg);display:none}
+.dsov.on{display:block}
+#dsRoot{height:100%;display:flex;flex-direction:column;color:var(--ink);font-family:var(--sans)}
+.dsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.dsbar button,.dsside button,.dsbtns button{font:600 14px/1 var(--sans);padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+.dsbar button:hover,.dsside button:hover,.dsbtns button:hover{border-color:var(--ink)}
+.dsbar .primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dsbar .primary:hover{background:var(--mag);border-color:var(--mag);color:#fff}
+.dsbar .dsclose{font-size:24px;padding:4px 12px}
+.dsspace{flex:1}.dstitle{font-family:var(--serif);font-size:22px;font-weight:500;margin-right:8px}
+.dssz{font-size:14px;display:flex;gap:6px;align-items:center}
+.dssz select,.dscustom input,.dsf input,.dsf select,.dsf textarea{font:inherit;font-size:15px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;box-sizing:border-box}
+.dscustom input{width:70px}
+.dsbody{flex:1;min-height:0;display:grid;grid-template-columns:200px 1fr 260px}
+.dsside,.dsprops{padding:14px;overflow:auto;background:var(--surface);border-right:1px solid var(--line)}
+.dsprops{border-right:0;border-left:1px solid var(--line)}
+.dsside h4{margin:14px 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.dsside h4:first-child{margin-top:0}
+.dstools{display:flex;flex-wrap:wrap;gap:6px}
+.dsmain{min-width:0;display:flex;flex-direction:column;background:var(--tint)}
+.dsstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#dsSvg{max-width:100%;max-height:100%;height:auto;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.25);touch-action:none;display:block;width:auto;min-width:0}
+.dsmsg{margin:0;padding:6px 14px 10px;font-size:13.5px;color:var(--muted);min-height:1.4em}
+.dsf{margin-bottom:10px;flex:1;min-width:0}.dsf label{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px}
+.dsf input[type=color]{width:100%;height:38px;padding:2px}.dsf input,.dsf select,.dsf textarea{width:100%}
+.dsrow{display:flex;gap:8px}
+.dschk{display:flex;gap:6px;align-items:center;font-size:14px;margin:6px 0}
+.dshint{font-size:13px;color:var(--muted);margin:8px 0}
+.dsbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dsbtns .danger{color:var(--mag)}
+@media (max-width:900px){
+  .dsbody{grid-template-columns:1fr;grid-template-rows:auto minmax(260px,1fr) auto;overflow:auto}
+  .dsside{border-right:0;border-bottom:1px solid var(--line);order:0}.dsmain{order:1}.dsprops{order:2;border-left:0;border-top:1px solid var(--line)}
+  .dsstage{min-height:300px}.dsbody{display:flex;flex-direction:column}.dsmain{flex:none;min-height:340px}
+  .dstitle{display:none}
+}
+
+</style>
 </head>
 <body>
 <header class="sitehdr"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="Connecta Print home"><svg class="mk" viewBox="0 0 100 100" width="46" height="46" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="24" fill="#f6f2e9" stroke="#14110f" stroke-opacity=".18"/><g style="mix-blend-mode:multiply;isolation:isolate"><circle cx="76.0" cy="26.6" r="1.5" fill="#00a6d6"/><circle cx="65.8" cy="18.8" r="3.8" fill="#e6007e"/><circle cx="53.4" cy="15.2" r="5.3" fill="#00a6d6"/><circle cx="40.5" cy="16.3" r="6.6" fill="#e6007e"/><circle cx="29.0" cy="22.0" r="7.6" fill="#00a6d6"/><circle cx="20.3" cy="31.5" r="8.2" fill="#e6007e"/><circle cx="15.6" cy="43.6" r="8.6" fill="#00a6d6"/><circle cx="15.6" cy="56.4" r="8.6" fill="#e6007e"/><circle cx="20.3" cy="68.5" r="8.2" fill="#00a6d6"/><circle cx="29.0" cy="78.0" r="7.6" fill="#e6007e"/><circle cx="40.5" cy="83.7" r="6.6" fill="#00a6d6"/><circle cx="53.4" cy="84.8" r="5.3" fill="#e6007e"/><circle cx="65.8" cy="81.2" r="3.8" fill="#00a6d6"/><circle cx="76.0" cy="73.4" r="1.5" fill="#e6007e"/><circle cx="66.6" cy="38.8" r="1.0" fill="#ffd400"/><circle cx="57.3" cy="31.4" r="2.9" fill="#14110f"/><circle cx="45.5" cy="30.5" r="4.0" fill="#ffd400"/><circle cx="35.3" cy="36.5" r="4.8" fill="#14110f"/><circle cx="30.2" cy="47.2" r="5.0" fill="#ffd400"/><circle cx="32.1" cy="58.9" r="4.8" fill="#14110f"/><circle cx="40.3" cy="67.5" r="4.0" fill="#ffd400"/><circle cx="51.9" cy="69.9" r="2.9" fill="#14110f"/><circle cx="62.9" cy="65.3" r="1.0" fill="#ffd400"/></g></svg><span class="wm"><b>CONNECTA</b><span class="pr">PRINT<i class="bars"><u></u><u></u><u></u><u></u></i></span></span></a>
   <nav class="menu" aria-label="Main"><ul>
-    <li><a href="#range">Print range</a></li><li><a href="#packs">Ready-made packs</a></li><li><a href="#quote">Quote desk</a></li><li><a href="#how">How it works</a></li><li><a href="#contact">Contact</a></li>
+    <li><a href="#range">Print range</a></li><li><a href="#packs">Ready-made packs</a></li><li><a href="#quote">Quote desk</a></li><li><a href="#how">How it works</a></li><li><a href="#design" data-design>Design online</a></li><li><a href="#track">Track order</a></li><li><a href="#contact">Contact</a></li>
   </ul></nav>
-  <a class="sbtn" href="#quote">Get a quote</a>
+  <a class="sbtn" href="#quote">Order online</a>
 </div></header>
 
 <main id="top">
@@ -166,7 +256,7 @@ h1 em{font-style:italic;font-weight:400}
     <p class="kicker">The print wing of Connecta Limited</p>
     <h1>Print that feels as good as it <em>looks.</em></h1>
     <p class="lede">Corporate stationery, books and publications, marketing print, event materials, packaging and secure banking print. Choose a product, see the price and send us your quote in minutes.</p>
-    <div class="cta"><a class="sbtn" href="#quote">Build your quote</a><a class="sbtn line" href="#range">See the print range</a></div>
+    <div class="cta"><a class="sbtn" href="#quote">Build your quote</a><a class="sbtn line" href="#range">See the print range</a><a class="sbtn line" href="#design" data-design>Design online</a></div>
     <div class="stats">
       <div><b>55</b><span>print products</span></div>
       <div><b>6</b><span>print sectors</span></div>
@@ -680,6 +770,7 @@ h1 em{font-style:italic;font-weight:400}
 <span>View Proposal</span>
 </button>
 <button class="py-2.5 px-3 rounded-xl bg-white/12 hover:bg-white/20 active:scale-98 transition text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/15" data-send="wa" type="button"><span>Send via WhatsApp</span></button></div>
+<button class="st-place" id="btnPlaceOrder" type="button">Place order online</button>
 </footer>
 <!-- Toast Notification -->
 <div class="no-print fixed bottom-28 left-1/2 -translate-x-1/2 z-50 bg-brand-charcoal text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-brand-teal opacity-0 pointer-events-none transition-opacity duration-200" id="toast">
@@ -808,7 +899,18 @@ h1 em{font-style:italic;font-weight:400}
     <dt>Corporate services</dt><dd>House # 75/G, Road # 5/A, Dhanmondi R/A, Dhaka 1209, Bangladesh</dd>
   </dl>
 </div></section>
+<section id="track" class="sec pg"><div class="wrap">
+  <h2 class="sh2">Track your order</h2>
+  <p class="intro" style="margin-bottom:24px">Enter the order number from your confirmation and the phone number you ordered with.</p>
+  <form class="sttrack" id="tkform" novalidate>
+    <div class="stf"><label for="tkno">Order number</label><input id="tkno" placeholder="CP-20261229-0042" autocomplete="off"></div>
+    <div class="stf"><label for="tkph">Phone</label><input id="tkph" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
+    <button class="stbtn" type="submit">Check status</button>
+  </form>
+  <div id="tkres" aria-live="polite"></div>
+</div></section>
 </main>
+
 
 <footer class="sitefoot"><div class="wrap row">
   <div>© 2026 Connecta Print, the print wing of Connecta Limited. <a href="https://connectalimited.com/" target="_blank" rel="noopener">connectalimited.com</a></div>
@@ -817,8 +919,19 @@ h1 em{font-style:italic;font-weight:400}
     <li><a href="#" data-soon="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
     <li><a href="#" data-soon="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></li>
   </ul>
-</div></footer>
+</div>
+<div class="stlinks wrap"><button type="button" data-policy="terms">Terms of service</button><button type="button" data-policy="privacy">Privacy policy</button><button type="button" data-policy="refund">Refund and cancellation</button><button type="button" data-policy="delivery">Delivery policy</button></div></footer>
 
+<div class="stov" id="stCheckout" role="dialog" aria-modal="true" aria-labelledby="stCoTitle"><div class="stcard">
+  <button class="stx" type="button" data-stclose aria-label="Close">&times;</button>
+  <div id="stCoBody"></div>
+</div></div>
+<div class="stov" id="stPolicy" role="dialog" aria-modal="true" aria-labelledby="stPolTitle"><div class="stcard stpol">
+  <button class="stx" type="button" data-stclose aria-label="Close">&times;</button>
+  <div id="stPolBody"></div>
+</div></div>
+
+<div class="dsov" id="stDesign" role="dialog" aria-modal="true" aria-label="Design studio"><div id="dsRoot"></div></div>
 <div class="stoast" role="status" aria-live="polite" id="stoast"></div>
 <script>
 
@@ -1452,7 +1565,8 @@ h1 em{font-style:italic;font-weight:400}
           spec: state.customCalc.specSummary,
           unit: 'pc',
           rate: state.customCalc.unitRate,
-          qty: state.customCalc.qty
+          qty: state.customCalc.qty,
+          kg: parseFloat(cEls.calcTotalKg.textContent) || null
         });
         recalculateBundleTotals();
         showToast(`Added "${title}" to Client Quote`);
@@ -1824,6 +1938,7 @@ h1 em{font-style:italic;font-weight:400}
       calculateCustomPrint();
       renderCatalog();
       recalculateBundleTotals();
+      window.__cp = { state, formatBDT, showToast, switchTab, buildPlainTextProposal, deliveryMode, deliveryCost, paymentTerms, vatRate, recalculateBundleTotals, renderQuoteTab, renderCatalog };
     })();
   
 </script>
@@ -1872,6 +1987,646 @@ h1 em{font-style:italic;font-weight:400}
     });
   });
 })();
+</script>
+<script id="store-js">
+(function () {
+  'use strict';
+  // ---------------------------------------------------------------------
+  // CONNECTA PRINT STORE LAYER
+  // API_BASE empty  = "order request" mode (WhatsApp / email, status pending).
+  // API_BASE set    = orders are POSTed to the backend, which holds the
+  //                   SSLCOMMERZ and courier secrets (see the plan document).
+  // ---------------------------------------------------------------------
+  var CONFIG = {
+    API_BASE: '',                    // e.g. 'https://api.connectalimited.com'
+    WHATSAPP: '8801849602642',
+    EMAIL: 'knock@connectalimited.com',
+    STORAGE_KEY: 'cp_orders_v1'
+  };
+  var STATUSES = ['Received', 'Artwork check', 'Payment', 'Production', 'Quality check', 'Dispatched', 'Delivered'];
+
+  // Courier adapter. A backend module per courier sits behind these three calls.
+  var Logistics = {
+    provider: null,
+    quote: function (order) { return Promise.resolve({ fee: null, eta: null, note: 'Confirmed manually until a courier is connected' }); },
+    book: function (order) { return Promise.reject(new Error('No courier connected yet')); },
+    track: function (consignmentId) { return Promise.reject(new Error('No courier connected yet')); }
+  };
+  window.ConnectaStore = { CONFIG: CONFIG, Logistics: Logistics, STATUSES: STATUSES };
+
+  var cp = function () { return window.__cp; };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (n) { return cp().formatBDT(n, n % 1 ? 2 : 0); };
+  var apiOn = function () { return !!CONFIG.API_BASE; };
+  var lastFocus = null;
+
+  function open(el) { lastFocus = document.activeElement; el.classList.add('on'); document.body.style.overflow = 'hidden'; el.scrollTop = 0; }
+  function close(el) { el.classList.remove('on'); if (!document.querySelector('.stov.on')) document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } }
+  document.querySelectorAll('[data-stclose]').forEach(function (b) { b.addEventListener('click', function () { close(b.closest('.stov')); }); });
+  document.querySelectorAll('.stov').forEach(function (o) { o.addEventListener('mousedown', function (e) { if (e.target === o) close(o); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.stov.on'); if (o) close(o); } });
+
+  // ---------------- storage (this device only) ----------------
+  function loadOrders() { try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || '[]'); } catch (e) { return []; } }
+  function saveOrder(o) { try { var a = loadOrders(); a.unshift(o); localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(a.slice(0, 30))); } catch (e) {} }
+  var digits = function (s) { return String(s || '').replace(/[^\d]/g, ''); };
+  var normPhone = function (s) { var d = digits(s); if (d.indexOf('880') === 0) d = d.slice(2); if (d.length === 10 && d[0] === '1') d = '0' + d; return d; };
+  var validPhone = function (s) { return /^01[3-9]\d{8}$/.test(normPhone(s)); };
+  var validEmail = function (s) { return !s || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); };
+
+  function newOrderNo() {
+    var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+    var r = Math.floor(Math.random() * 10000); r = String(r).padStart(4, '0');
+    return 'CP-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + r;
+  }
+
+  // ---------------- totals for a delivery method ----------------
+  function totalsFor(method) {
+    var c = cp(), t = c.state.totals;
+    var mode = c.deliveryMode.value || '';
+    var dhakaFee = (mode.indexOf('Outside') > -1 || mode.indexOf('Nationwide') > -1) ? 1500 : t.deliv;
+    var deliv = method === 'dhaka' ? dhakaFee : 0;
+    var sub = Math.max(0, t.baseItemsTotal + t.expressSurcharge + deliv - t.discountAmt);
+    var vat = sub * (t.vPct / 100);
+    return { base: t.baseItemsTotal, express: t.expressSurcharge, delivery: deliv, discount: t.discountAmt, subtotal: sub, vatPct: t.vPct, vat: vat, grand: sub + vat, deliveryToBeConfirmed: method === 'outside' };
+  }
+
+  // ---------------- checkout ----------------
+  var form = {};
+  function openCheckout() {
+    var c = cp();
+    if (!c.state.bundleItems.length) { c.showToast('Add an item to your order first'); c.switchTab('catalog'); var q = $('quote'); if (q) q.scrollIntoView({ behavior: 'smooth' }); return; }
+    renderCheckout();
+    open($('stCheckout'));
+    setTimeout(function () { var f = $('co_name'); if (f) f.focus(); }, 50);
+  }
+
+  function renderCheckout() {
+    var c = cp(), items = c.state.bundleItems;
+    var company = ($('clientName') && $('clientName').value.trim()) || form.company || '';
+    var contact = ($('clientContact') && $('clientContact').value.split(/[,(\-–|]/)[0].trim()) || '';
+    var rows = items.map(function (i) {
+      return '<tr><td>' + esc(i.name) + '<small>' + i.qty.toLocaleString('en-US') + ' ' + esc(i.unit) + ' × ' + money(i.rate) + '</small></td><td>' + money(i.qty * i.rate) + '</td></tr>';
+    }).join('');
+    $('stCoBody').innerHTML =
+      '<h2 id="stCoTitle">Place your order</h2><p style="color:var(--muted);margin:0">Review your items, add delivery details and send. Prices are estimates until we confirm your order.</p>' +
+      '<h3>Your order</h3><table class="stsum" id="coSum"></table>' +
+      '<form id="coForm" novalidate>' +
+      '<h3>Your details</h3><div class="stgrid">' +
+      fld('co_name', 'Full name', 'text', form.name || contact, 'autocomplete="name"') +
+      fld('co_phone', 'Mobile number', 'tel', form.phone || '', 'inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"', 'Enter a Bangladesh mobile number, like 01712345678') +
+      fld('co_email', 'Email (optional)', 'email', form.email || '', 'autocomplete="email"', 'Enter a valid email address') +
+      fld('co_company', 'Company or organization (optional)', 'text', company, 'autocomplete="organization"') + '</div>' +
+      '<h3>Delivery</h3>' +
+      opt('co_dm', 'dhaka', 'Deliver inside Dhaka', 'Fee shown in your total', true) +
+      opt('co_dm', 'outside', 'Deliver outside Dhaka', 'We confirm the courier and fee after reviewing your order. Not included in the total.') +
+      opt('co_dm', 'pickup', 'Pick up from our office', 'Free. Chandrima Model Town, Mohammadpur') +
+      '<div class="stgrid" id="coAddr" style="margin-top:12px">' +
+      '<div class="stf full" id="f_co_addr"><label for="co_addr">Delivery address</label><textarea id="co_addr" rows="2" autocomplete="street-address">' + esc(form.addr || '') + '</textarea><div class="err">Enter the delivery address</div></div>' +
+      fld('co_area', 'Area or thana', 'text', form.area || '', '', 'Enter the area') +
+      fld('co_dist', 'District', 'text', form.dist || 'Dhaka', '', 'Enter the district') + '</div>' +
+      '<h3>Artwork and notes</h3>' + designBlock() + '<div class="stgrid">' +
+      '<div class="stf full"><label for="co_art">Link to your artwork files (optional)</label><input id="co_art" type="url" placeholder="Google Drive, Dropbox or WeTransfer link" value="' + esc(form.art || '') + '"><div class="hint">Make sure the link opens without a sign-in. You can also send files on WhatsApp after ordering.</div></div>' +
+      '<div class="stf full"><label for="co_notes">Notes (optional)</label><textarea id="co_notes" rows="2" placeholder="Deadline, special instructions"></textarea></div></div>' +
+      '<h3>Payment</h3>' +
+      opt('co_pm', 'online', 'Pay online (card, bKash, Nagad)', apiOn() ? 'Secure payment page by SSLCOMMERZ' : 'Coming soon', apiOn(), !apiOn()) +
+      opt('co_pm', 'bank', 'Bank transfer', 'We send our bank details with your order confirmation', !apiOn()) +
+      opt('co_pm', 'cod', 'Cash on delivery', 'Inside Dhaka only', false) +
+      '<label class="stchk"><input type="checkbox" id="co_terms"><span>I agree to the <button type="button" data-policy="terms">Terms of service</button>, <button type="button" data-policy="refund">Refund and cancellation</button> and <button type="button" data-policy="delivery">Delivery</button> policies.</span></label><div class="stf" id="f_co_terms"><div class="err">Please accept the terms to continue</div></div>' +
+      '<div class="stnote" id="coNote"></div>' +
+      '<div class="stacts"><button class="stbtn" type="submit" id="coSubmit">Place order</button><button class="stbtn line" type="button" data-stclose2>Keep editing quote</button></div>' +
+      '</form>';
+    $('coSum').dataset.rows = rows;
+    wireCheckout();
+    refreshSummary();
+  }
+
+  function designBlock() {
+    var d = window.ConnectaDesign && ConnectaDesign.attached;
+    if (d) return '<div class="stopt" style="cursor:default"><img src="' + d.thumb + '" alt="" style="width:64px;height:auto;border:1px solid var(--line);flex:none"><div><b>Designed online: ' + esc(d.name) + '</b><span>' + d.wMM + '×' + d.hMM + ' mm. Send the PDF you downloaded on WhatsApp or email after ordering.</span><br><button type="button" class="stbtn line" style="padding:8px 12px;font-size:13px;margin-top:8px" id="coEditDesign">Edit design</button></div></div>';
+    return '<div class="stopt" style="cursor:default"><div><b>No artwork yet?</b><span>Design it here in the browser: cards, flyers, letterheads and posters.</span><br><button type="button" class="stbtn line" style="padding:8px 12px;font-size:13px;margin-top:8px" id="coEditDesign">Open design studio</button></div></div>';
+  }
+  function fld(id, label, type, val, attrs, err) {
+    return '<div class="stf" id="f_' + id + '"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + type + '" value="' + esc(val) + '" ' + (attrs || '') + '><div class="err">' + (err || 'Required') + '</div></div>';
+  }
+  function opt(name, val, title, sub, checked, off) {
+    return '<label class="stopt' + (off ? ' off' : '') + '"><input type="radio" name="' + name + '" value="' + val + '"' + (checked ? ' checked' : '') + (off ? ' disabled' : '') + '><div><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div></label>';
+  }
+  var radio = function (name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; };
+
+  function refreshSummary() {
+    var c = cp(), dm = radio('co_dm') || 'dhaka', t = totalsFor(dm);
+    var rows = $('coSum').dataset.rows || '';
+    var extra = '';
+    if (t.express > 0) extra += '<tr><td>Express rush (+20%)</td><td>' + money(t.express) + '</td></tr>';
+    if (dm === 'dhaka') extra += '<tr><td>Delivery inside Dhaka</td><td>' + (t.delivery ? money(t.delivery) : 'Free') + '</td></tr>';
+    if (dm === 'outside') extra += '<tr><td>Delivery outside Dhaka</td><td>To be confirmed</td></tr>';
+    if (dm === 'pickup') extra += '<tr><td>Office pickup</td><td>Free</td></tr>';
+    if (t.discount > 0) extra += '<tr><td>Early settlement discount</td><td>-' + money(t.discount) + '</td></tr>';
+    extra += '<tr><td>VAT (' + t.vatPct + '%)</td><td>' + money(t.vat) + '</td></tr>';
+    $('coSum').innerHTML = rows + extra + '<tr class="tot"><td>Total' + (t.deliveryToBeConfirmed ? ' <small>excluding delivery</small>' : '') + '</td><td>' + money(t.grand) + '</td></tr>';
+    // payment options depend on delivery
+    var cod = document.querySelector('input[name="co_pm"][value="cod"]');
+    var codOk = dm === 'dhaka';
+    cod.disabled = !codOk; cod.closest('.stopt').classList.toggle('off', !codOk);
+    if (!codOk && cod.checked) document.querySelector('input[name="co_pm"][value="bank"]').checked = true;
+    if (!document.querySelector('input[name="co_pm"]:checked')) { var b = document.querySelector('input[name="co_pm"][value="bank"]'); if (b) b.checked = true; }
+    $('coAddr').style.display = dm === 'pickup' ? 'none' : '';
+    $('coNote').textContent = apiOn()
+      ? 'Your order is saved on our server and you get an order number straight away.'
+      : 'Online ordering is in request mode: this sends your order to our team on WhatsApp or email. It is confirmed only when we reply.';
+  }
+
+  function wireCheckout() {
+    document.querySelectorAll('input[name="co_dm"]').forEach(function (r) { r.addEventListener('change', refreshSummary); });
+    document.querySelectorAll('#stCheckout [data-policy]').forEach(bindPolicy);
+    var k = document.querySelector('[data-stclose2]'); if (k) k.addEventListener('click', function () { close($('stCheckout')); });
+    var ed = $('coEditDesign'); if (ed) ed.addEventListener('click', function () { close($('stCheckout')); if (window.ConnectaDesign) ConnectaDesign.open(); });
+    $('coForm').addEventListener('submit', function (e) { e.preventDefault(); submitOrder(); });
+  }
+
+  function bad(id, on) { var f = $('f_' + id); if (f) f.classList.toggle('bad', !!on); return !!on; }
+
+  function validate() {
+    var dm = radio('co_dm'), problems = 0, first = null;
+    function chk(id, cond) { if (bad(id, !cond)) { problems++; if (!first) first = id; } }
+    chk('co_name', $('co_name').value.trim().length > 1);
+    chk('co_phone', validPhone($('co_phone').value));
+    chk('co_email', validEmail($('co_email').value.trim()));
+    if (dm !== 'pickup') {
+      chk('co_addr', $('co_addr').value.trim().length > 5);
+      chk('co_area', $('co_area').value.trim().length > 1);
+      chk('co_dist', $('co_dist').value.trim().length > 1);
+    }
+    var tok = $('co_terms').checked; if (bad('co_terms', !tok)) { problems++; if (!first) first = 'co_terms'; }
+    if (first) { var el = $(first); if (el) { el.focus(); } }
+    return problems === 0;
+  }
+
+  function buildOrder() {
+    var c = cp(), dm = radio('co_dm'), pm = radio('co_pm'), t = totalsFor(dm);
+    var kg = 0, haveKg = false;
+    var items = c.state.bundleItems.map(function (i) {
+      if (i.kg) { kg += i.kg; haveKg = true; }
+      return { id: i.id, name: i.name, spec: i.spec || '', unit: i.unit, qty: i.qty, unitPrice: i.rate, lineTotal: i.qty * i.rate };
+    });
+    var order = {
+      orderNo: newOrderNo(),
+      createdAt: new Date().toISOString(),
+      status: 'Received',
+      customer: { name: $('co_name').value.trim(), phone: normPhone($('co_phone').value), email: $('co_email').value.trim(), company: $('co_company').value.trim() },
+      items: items,
+      service: c.state.service,
+      totals: { subtotalItems: t.base, express: t.express, delivery: t.delivery, deliveryToBeConfirmed: t.deliveryToBeConfirmed, discount: t.discount, vatPct: t.vatPct, vat: t.vat, grandTotal: t.grand, currency: 'BDT' },
+      deliveryMethod: dm,
+      shipTo: dm === 'pickup' ? null : { recipient: $('co_name').value.trim(), phone: normPhone($('co_phone').value), address: $('co_addr').value.trim(), area: $('co_area').value.trim(), district: $('co_dist').value.trim() },
+      artworkLink: $('co_art').value.trim(),
+      notes: $('co_notes').value.trim(),
+      payment: { method: pm, status: 'unpaid', tranId: null },
+      estWeightKg: haveKg ? Math.round(kg * 10) / 10 : null,
+      courierProvider: null, consignmentId: null, trackingUrl: null,
+      design: (window.ConnectaDesign && ConnectaDesign.attached) ? { name: ConnectaDesign.attached.name, wMM: ConnectaDesign.attached.wMM, hMM: ConnectaDesign.attached.hMM, bleedMM: ConnectaDesign.attached.bleedMM, fileSent: false } : null,
+      mode: apiOn() ? 'api' : 'request'
+    };
+    form = { name: order.customer.name, phone: order.customer.phone, email: order.customer.email, company: order.customer.company, addr: $('co_addr').value, area: $('co_area').value, dist: $('co_dist').value, art: order.artworkLink };
+    return order;
+  }
+
+  function orderText(o) {
+    var L = ['CONNECTA PRINT - ONLINE ORDER REQUEST', 'Order: ' + o.orderNo, '--------------------------------',
+      'Name: ' + o.customer.name, 'Phone: ' + o.customer.phone];
+    if (o.customer.email) L.push('Email: ' + o.customer.email);
+    if (o.customer.company) L.push('Company: ' + o.customer.company);
+    L.push('Turnaround: ' + (o.service === 'express' ? 'Express rush' : 'Regular'));
+    L.push('Delivery: ' + ({ dhaka: 'Inside Dhaka', outside: 'Outside Dhaka (fee to be confirmed)', pickup: 'Office pickup' })[o.deliveryMethod]);
+    if (o.shipTo) L.push('Address: ' + o.shipTo.address + ', ' + o.shipTo.area + ', ' + o.shipTo.district);
+    L.push('Payment: ' + ({ online: 'Online', bank: 'Bank transfer', cod: 'Cash on delivery' })[o.payment.method]);
+    L.push('--------------------------------');
+    o.items.forEach(function (i) { L.push('- ' + i.name + ': ' + i.qty.toLocaleString('en-US') + ' ' + i.unit + ' @ ' + money(i.unitPrice) + ' = ' + money(i.lineTotal)); });
+    L.push('--------------------------------');
+    L.push('Total' + (o.totals.deliveryToBeConfirmed ? ' (excl. delivery)' : '') + ': ' + money(o.totals.grandTotal) + ' incl. ' + o.totals.vatPct + '% VAT');
+    if (o.artworkLink) L.push('Artwork: ' + o.artworkLink);
+    if (o.design) L.push('Designed online: ' + o.design.name + ' ' + o.design.wMM + 'x' + o.design.hMM + ' mm (+' + o.design.bleedMM + ' mm bleed). PDF to follow.');
+    if (o.notes) L.push('Notes: ' + o.notes);
+    return L.join('\n');
+  }
+
+  function submitOrder() {
+    if (!validate()) { cp().showToast('Please check the highlighted fields'); return; }
+    var order = buildOrder(), btn = $('coSubmit');
+    btn.disabled = true; btn.textContent = 'Placing order...';
+    if (!apiOn()) { saveOrder(order); showConfirmation(order, false); return; }
+    fetch(CONFIG.API_BASE.replace(/\/$/, '') + '/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (res) {
+        if (res.orderNo) order.orderNo = res.orderNo;
+        saveOrder(order);
+        if (order.payment.method === 'online' && res.paymentUrl) { window.location.href = res.paymentUrl; return; }
+        showConfirmation(order, true);
+      })
+      .catch(function () {
+        order.mode = 'request'; saveOrder(order);
+        cp().showToast('Could not reach the order server. Sending as a request instead.');
+        showConfirmation(order, false);
+      });
+  }
+
+  function showConfirmation(o, saved) {
+    var txt = orderText(o);
+    $('stCoBody').innerHTML =
+      '<div class="stok" aria-hidden="true">✓</div><h2 id="stCoTitle">' + (saved ? 'Order received' : 'Order ready to send') + '</h2>' +
+      '<div class="stno">' + esc(o.orderNo) + '</div>' +
+      (saved
+        ? '<p>We have your order. Our team will check your artwork and confirm by phone or WhatsApp.</p>'
+        : '<div class="stnote"><b>One more step.</b> Send this order to us on WhatsApp or email. It is not confirmed until our team replies.</div>') +
+      '<table class="stsum">' + o.items.map(function (i) { return '<tr><td>' + esc(i.name) + '<small>' + i.qty.toLocaleString('en-US') + ' ' + esc(i.unit) + '</small></td><td>' + money(i.lineTotal) + '</td></tr>'; }).join('') +
+      '<tr class="tot"><td>Total' + (o.totals.deliveryToBeConfirmed ? ' <small>excluding delivery</small>' : '') + '</td><td>' + money(o.totals.grandTotal) + '</td></tr></table>' +
+      '<div class="stacts">' +
+      (saved ? '' : '<button class="stbtn" type="button" id="cfWa">Send on WhatsApp</button><button class="stbtn line" type="button" id="cfMail">Send by email</button><button class="stbtn line" type="button" id="cfCopy">Copy order</button>') +
+      '<button class="stbtn line" type="button" id="cfTrack">Track this order</button></div>' +
+      '<p style="font-size:13.5px;color:var(--muted);margin-top:16px">Keep your order number and phone number to track the order.</p>';
+    if (!saved) {
+      $('cfWa').onclick = function () { window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener'); };
+      $('cfMail').onclick = function () { window.open('mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('Order ' + o.orderNo + ' - Connecta Print') + '&body=' + encodeURIComponent(txt), '_top'); };
+      $('cfCopy').onclick = function () { try { navigator.clipboard.writeText(txt).then(function () { cp().showToast('Order copied'); }); } catch (e) { cp().showToast('Copy not available'); } };
+    }
+    $('cfTrack').onclick = function () { close($('stCheckout')); $('tkno').value = o.orderNo; $('tkph').value = o.customer.phone; $('track').scrollIntoView({ behavior: 'smooth' }); };
+    $('stCheckout').scrollTop = 0;
+  }
+
+  // ---------------- tracking ----------------
+  function renderStatus(o, note) {
+    var idx = Math.max(0, STATUSES.indexOf(o.status));
+    var tl = STATUSES.map(function (s, i) { return '<li class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '">' + s + '</li>'; }).join('');
+    var ship = '';
+    if (o.consignmentId || o.trackingUrl) {
+      ship = '<p><b>Courier:</b> ' + esc(o.courierProvider || '') + (o.consignmentId ? ' · ' + esc(o.consignmentId) : '') +
+        (o.trackingUrl && /^https:\/\//.test(o.trackingUrl) ? ' · <a href="' + esc(o.trackingUrl) + '" target="_blank" rel="noopener">Courier tracking</a>' : '') + '</p>';
+    }
+    $('tkres').innerHTML = '<h3 style="margin-top:0">' + esc(o.orderNo) + '</h3><ol class="sttl">' + tl + '</ol>' + ship + (note ? '<div class="stnote">' + esc(note) + '</div>' : '');
+  }
+  $('tkform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var no = $('tkno').value.trim().toUpperCase(), ph = normPhone($('tkph').value);
+    if (!no || !validPhone(ph)) { $('tkres').innerHTML = '<div class="stnote">Enter your order number and the mobile number you ordered with.</div>'; return; }
+    var local = loadOrders().filter(function (o) { return o.orderNo === no && o.customer.phone === ph; })[0];
+    if (apiOn()) {
+      fetch(CONFIG.API_BASE.replace(/\/$/, '') + '/orders/track?orderNo=' + encodeURIComponent(no) + '&phone=' + encodeURIComponent(ph))
+        .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (o) { if (!o) { $('tkres').innerHTML = '<div class="stnote">We could not find that order. Check the number and phone, or WhatsApp us.</div>'; return; } renderStatus(o); })
+        .catch(function () { if (local) renderStatus(local, 'Showing the last status saved on this device.'); else $('tkres').innerHTML = '<div class="stnote">Tracking is unavailable right now. Please WhatsApp us.</div>'; });
+      return;
+    }
+    if (local) renderStatus(local, 'This status is saved on this device. Our team updates confirmed orders by phone or WhatsApp.');
+    else $('tkres').innerHTML = '<div class="stnote">We could not find that order on this device. If you ordered on another device, WhatsApp us with your order number.</div>';
+  });
+
+  // ---------------- policies (drafts) ----------------
+  var DRAFT = '<div class="stdraft">DRAFT. Needs review by a lawyer, and the bracketed items need Connecta\'s decision, before the payment gateway application.</div>';
+  var POL = {
+    terms: ['Terms of service', '<p>These terms apply to orders placed through the Connecta Print website. Connecta Print is the print wing of Connecta Limited, Dhaka, Bangladesh.</p><ol><li><b>Orders.</b> An order placed on this site is a request. It is accepted when Connecta Print confirms it by phone, WhatsApp or email.</li><li><b>Prices.</b> Prices are in Bangladeshi Taka. Online prices are estimates and are confirmed with the order. VAT is shown separately.</li><li><b>Artwork.</b> You are responsible for the content, spelling and rights of the artwork you supply. We check files for print readiness and tell you if they need changes.</li><li><b>Proofs.</b> [Connecta to state when a proof is sent and how approval is recorded.]</li><li><b>Production time.</b> Regular and express times shown on the site start after artwork approval and, where required, payment.</li><li><b>Quantity variation.</b> [Connecta to state the accepted over/under run for print jobs.]</li><li><b>Payment.</b> Accepted methods are shown at checkout. [Connecta to state advance payment terms for large orders.]</li><li><b>Contact.</b> knock@connectalimited.com, +8801849602642.</li></ol>'],
+    privacy: ['Privacy policy', '<p>We collect only what we need to quote, print and deliver your order.</p><ol><li><b>What we collect.</b> Name, phone, email, company, delivery address, artwork links and order details.</li><li><b>How we use it.</b> To confirm and produce your order, arrange delivery and payment, and contact you about it.</li><li><b>Who sees it.</b> Our team, our delivery courier (name, phone and address only) and our payment provider when you pay online. Card details are entered on the payment provider\'s page and never reach our site.</li><li><b>Storage.</b> Until a server is connected, your order details are kept in your own browser. [Connecta to state retention period.]</li><li><b>Your choices.</b> Ask us to correct or delete your details at knock@connectalimited.com.</li></ol>'],
+    refund: ['Refund and cancellation', '<p>Most Connecta Print jobs are made to order for you.</p><ol><li><b>Cancelling before production.</b> You can cancel before production starts. [Connecta to state any charge for design or setup work already done.]</li><li><b>After production starts.</b> Custom printed goods cannot be cancelled or returned unless they are faulty. [Connecta to confirm.]</li><li><b>Faulty or wrong goods.</b> Tell us within [number] days of delivery with photos. We will reprint or refund the affected items.</li><li><b>Refund method.</b> Online payments are refunded to the original payment method. [Connecta to state timing.]</li></ol>'],
+    delivery: ['Delivery policy', '<ol><li><b>Inside Dhaka.</b> Delivery fee is shown in your order total.</li><li><b>Outside Dhaka.</b> We confirm the courier and fee after reviewing your order. It is not included in the online total.</li><li><b>Pickup.</b> Free from House # 10-12, Road # 10, Block # A, Chandrima Model Town, Mohammadpur, Dhaka 1207.</li><li><b>Timing.</b> Delivery time is added to the production time and is confirmed with your order. [Connecta to state delivery windows.]</li><li><b>Tracking.</b> Once dispatched, we share the courier name and tracking reference.</li><li><b>Damage in transit.</b> Please check the parcel on delivery and tell us within [number] days.</li></ol>']
+  };
+  function openPolicy(key) {
+    var p = POL[key]; if (!p) return;
+    $('stPolBody').innerHTML = '<h2 id="stPolTitle">' + p[0] + '</h2>' + DRAFT + p[1] + '<div class="stacts"><button class="stbtn line" type="button" data-stclose2>Close</button></div>';
+    $('stPolBody').querySelector('[data-stclose2]').onclick = function () { close($('stPolicy')); };
+    open($('stPolicy'));
+  }
+  function bindPolicy(b) { b.addEventListener('click', function (e) { e.preventDefault(); openPolicy(b.getAttribute('data-policy')); }); }
+  document.querySelectorAll('[data-policy]').forEach(bindPolicy);
+
+  ConnectaStore.onDesignAttached = function (d) {
+    cp().showToast('Design saved as PDF. Send that file with your order.');
+    if (cp().state.bundleItems.length) openCheckout();
+    else { cp().switchTab('catalog'); var q = $('quote'); if (q) q.scrollIntoView({ behavior: 'smooth' }); }
+  };
+  // ---------------- entry points ----------------
+  $('btnPlaceOrder').addEventListener('click', openCheckout);
+
+  // ---------------- gateway return (?order=...&payment=success|fail|cancel) ----------------
+  try {
+    var qs = new URLSearchParams(location.search), pay = qs.get('payment'), no = qs.get('order');
+    if (pay && no) {
+      var msg = { success: ['Payment received', 'Thank you. We will confirm your order shortly.'], fail: ['Payment failed', 'Your order is saved but unpaid. You can pay by bank transfer, or try again.'], cancel: ['Payment cancelled', 'Your order is saved but unpaid. WhatsApp us if you need help.'] }[pay];
+      if (msg) {
+        $('stCoBody').innerHTML = '<h2 id="stCoTitle">' + msg[0] + '</h2><div class="stno">' + esc(no) + '</div><p>' + msg[1] + '</p><div class="stacts"><button class="stbtn line" type="button" id="rtTrack">Track this order</button></div>';
+        $('rtTrack').onclick = function () { close($('stCheckout')); $('tkno').value = no; $('track').scrollIntoView({ behavior: 'smooth' }); };
+        open($('stCheckout'));
+        history.replaceState(null, '', location.pathname);
+      }
+    }
+  } catch (e) {}
+})();
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var PT = 0.3528;           // mm per point
+  var BLEED = 3;             // mm
+  var INK = '#14110f', MAG = '#c4006b', CY = '#00a0c8', CREAM = '#f6f2e9', WHITE = '#ffffff';
+  var SIZES = [
+    { id: 'card', name: 'Business card', w: 90, h: 55 },
+    { id: 'a5', name: 'Flyer A5', w: 148, h: 210 },
+    { id: 'a4', name: 'Letterhead / A4', w: 210, h: 297 },
+    { id: 'a3', name: 'Poster A3', w: 297, h: 420 },
+    { id: 'custom', name: 'Custom size', w: 100, h: 100 }
+  ];
+  var FONTS = [
+    ['Sans (Inter)', 'Inter, Helvetica, Arial, sans-serif'], ['Serif (Georgia)', 'Georgia, "Times New Roman", serif'],
+    ['Arial', 'Arial, Helvetica, sans-serif'], ['Times', '"Times New Roman", Times, serif'],
+    ['Courier', '"Courier New", Courier, monospace'], ['Impact', 'Impact, "Arial Black", sans-serif']
+  ];
+  var S = { size: SIZES[1], w: 148, h: 210, els: [], sel: null, hist: [], showTrim: true, attached: null, uid: 1 };
+  var el$ = {}; var built = false; var drag = null;
+
+  // ---------- helpers ----------
+  var nid = function () { return 'e' + (S.uid++); };
+  var pick = function (id) { return S.els.filter(function (e) { return e.id === id; })[0]; };
+  function snapshot() { S.hist.push(JSON.stringify({ els: S.els, w: S.w, h: S.h, size: S.size.id })); if (S.hist.length > 60) S.hist.shift(); }
+  function undo() {
+    if (S.hist.length < 2) return; S.hist.pop();
+    var st = JSON.parse(S.hist[S.hist.length - 1]); S.els = st.els; S.w = st.w; S.h = st.h;
+    S.size = SIZES.filter(function (s) { return s.id === st.size; })[0] || S.size; S.sel = null; sync(true);
+  }
+  function persist() { try { localStorage.setItem('cp_design_v1', JSON.stringify({ els: S.els, w: S.w, h: S.h, size: S.size.id, uid: S.uid })); } catch (e) {} }
+  function T(text, x, y, size, o) { return Object.assign({ id: nid(), type: 'text', text: text, x: x, y: y, size: size, font: FONTS[0][1], bold: false, italic: false, align: 'start', fill: INK, opacity: 1 }, o || {}); }
+  function R(x, y, w, h, fill, o) { return Object.assign({ id: nid(), type: 'rect', x: x, y: y, w: w, h: h, fill: fill, stroke: 'none', sw: 0, opacity: 1 }, o || {}); }
+  function E(x, y, w, h, fill, o) { return Object.assign({ id: nid(), type: 'ellipse', x: x, y: y, w: w, h: h, fill: fill, stroke: 'none', sw: 0, opacity: 1 }, o || {}); }
+  function L(x, y, w, h, stroke, sw) { return { id: nid(), type: 'line', x: x, y: y, w: w, h: h, stroke: stroke, sw: sw, opacity: 1 }; }
+
+  // ---------- templates (all positions relative to the trim size) ----------
+  var TEMPLATES = [
+    ['Blank', function () { return []; }],
+    ['Clean', function (w, h) {
+      var m = Math.min(w, h) * 0.08, s = Math.min(w, h);
+      return [R(0, 0, w, h, CREAM), R(m, m, s * 0.12, s * 0.012 + 0.8, MAG),
+        T('Your headline here', m, h * 0.34, Math.min(90, s * 0.09 / PT), { font: FONTS[1][1], bold: true }),
+        T('A short supporting line that explains the offer', m, h * 0.34 + s * 0.12, Math.max(7, s * 0.035 / PT), { fill: '#5d564c' }),
+        T('Phone  ·  email  ·  website', m, h - m, Math.max(7, s * 0.03 / PT), { bold: true })];
+    }],
+    ['Bold color', function (w, h) {
+      var m = Math.min(w, h) * 0.08, s = Math.min(w, h);
+      return [R(0, 0, w, h, MAG), E(w * 0.55, h * 0.45, s * 0.7, s * 0.7, '#ffffff', { opacity: 0.12 }),
+        T('BIG\nIDEA', m, h * 0.4, Math.max(14, s * 0.2 / PT), { fill: WHITE, bold: true, font: FONTS[5][1] }),
+        T('Say it in one line', m, h * 0.4 + s * 0.3, Math.max(8, s * 0.04 / PT), { fill: WHITE }),
+        T('connectalimited.com', m, h - m, Math.max(7, s * 0.03 / PT), { fill: WHITE, bold: true })];
+    }],
+    ['Dark', function (w, h) {
+      var m = Math.min(w, h) * 0.08, s = Math.min(w, h);
+      return [R(0, 0, w, h, INK), R(0, h - s * 0.06, w, s * 0.06, CY),
+        T('Event title', m, h * 0.3, Math.max(12, s * 0.1 / PT), { fill: WHITE, bold: true, font: FONTS[1][1] }),
+        T('Date  ·  Time  ·  Venue', m, h * 0.3 + s * 0.09, Math.max(8, s * 0.04 / PT), { fill: CREAM }),
+        T('Details line one\nDetails line two', m, h * 0.62, Math.max(7, s * 0.03 / PT), { fill: '#c9c1b2' })];
+    }]
+  ];
+  var CARD_TPL = ['Business card', function (w, h) {
+    return [R(0, 0, w, h, WHITE), R(0, 0, 5, h, MAG),
+      T('Your Name', 12, 17, 15, { bold: true, font: FONTS[1][1] }), T('Job title', 12, 24, 8.5, { fill: '#5d564c' }),
+      T('+880 1XXX XXXXXX\nyou@company.com\nwww.company.com', 12, 38, 7.5), T('COMPANY', w - 10, 16, 9, { bold: true, align: 'end', fill: MAG })];
+  }];
+
+  function applyTemplate(fn) {
+    var els = fn(S.w, S.h); S.els = els; S.sel = null; snapshot(); sync(true);
+  }
+
+  // ---------- render ----------
+  function elSvg(e) {
+    var op = e.opacity == null ? 1 : e.opacity, a = ' data-id="' + e.id + '" opacity="' + op + '"';
+    if (e.type === 'rect') return '<rect' + a + ' x="' + e.x + '" y="' + e.y + '" width="' + Math.abs(e.w) + '" height="' + Math.abs(e.h) + '" fill="' + e.fill + '" stroke="' + (e.stroke || 'none') + '" stroke-width="' + (e.sw || 0) + '"/>';
+    if (e.type === 'ellipse') return '<ellipse' + a + ' cx="' + (e.x + e.w / 2) + '" cy="' + (e.y + e.h / 2) + '" rx="' + Math.abs(e.w / 2) + '" ry="' + Math.abs(e.h / 2) + '" fill="' + e.fill + '" stroke="' + (e.stroke || 'none') + '" stroke-width="' + (e.sw || 0) + '"/>';
+    if (e.type === 'line') return '<line' + a + ' x1="' + e.x + '" y1="' + e.y + '" x2="' + (e.x + e.w) + '" y2="' + (e.y + e.h) + '" stroke="' + e.stroke + '" stroke-width="' + e.sw + '" stroke-linecap="round"/>';
+    if (e.type === 'image') return '<image' + a + ' x="' + e.x + '" y="' + e.y + '" width="' + e.w + '" height="' + e.h + '" href="' + e.src + '" preserveAspectRatio="xMidYMid meet"/>';
+    if (e.type === 'text') {
+      var fs = e.size * PT, lines = String(e.text).split('\n');
+      var tspans = lines.map(function (l, i) { return '<tspan x="' + e.x + '" dy="' + (i === 0 ? 0 : fs * 1.2) + '">' + (esc(l) || ' ') + '</tspan>'; }).join('');
+      return '<text' + a + ' x="' + e.x + '" y="' + (e.y + fs * 0.9) + '" font-size="' + fs + '" font-family="' + esc(e.font).replace(/&quot;/g, "'") + '" font-weight="' + (e.bold ? 700 : 400) + '" font-style="' + (e.italic ? 'italic' : 'normal') + '" text-anchor="' + e.align + '" fill="' + e.fill + '" xml:space="preserve">' + tspans + '</text>';
+    }
+    return '';
+  }
+  function cleanSvg(withBleed) {
+    var o = withBleed ? BLEED : 0, W = S.w + 2 * o, H = S.h + 2 * o;
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + W + 'mm" height="' + H + 'mm" viewBox="' + (-o) + ' ' + (-o) + ' ' + W + ' ' + H + '"><rect x="' + (-o) + '" y="' + (-o) + '" width="' + W + '" height="' + H + '" fill="#ffffff"/>' + S.els.map(elSvg).join('') + '</svg>';
+  }
+  function render() {
+    var W = S.w + 2 * BLEED, H = S.h + 2 * BLEED;
+    var svg = el$.svg; svg.setAttribute('viewBox', (-BLEED) + ' ' + (-BLEED) + ' ' + W + ' ' + H);
+    svg.style.aspectRatio = W + ' / ' + H;
+    var guides = S.showTrim ? '<rect x="0" y="0" width="' + S.w + '" height="' + S.h + '" fill="none" stroke="#c4006b" stroke-width="0.3" stroke-dasharray="1.5 1" pointer-events="none"/><rect x="' + (-BLEED) + '" y="' + (-BLEED) + '" width="' + W + '" height="' + H + '" fill="none" stroke="#00a0c8" stroke-width="0.2" pointer-events="none"/>' : '';
+    svg.innerHTML = '<rect x="' + (-BLEED) + '" y="' + (-BLEED) + '" width="' + W + '" height="' + H + '" fill="#fff" data-bg="1"/>' + S.els.map(elSvg).join('') + guides + '<g id="dsSel"></g>';
+    drawSel();
+  }
+  function bbox(id) {
+    var n = el$.svg.querySelector('[data-id="' + id + '"]'); if (!n) return null;
+    var b = n.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height };
+  }
+  function drawSel() {
+    var g = $('dsSel'); if (!g) return; g.innerHTML = '';
+    var e = S.sel && pick(S.sel); if (!e) return;
+    var b = bbox(e.id); if (!b) return;
+    var hs = Math.max(S.w, S.h) * 0.018 + 1;
+    g.innerHTML = '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" fill="none" stroke="#0a7ea4" stroke-width="0.35" pointer-events="none"/>' +
+      '<rect data-handle="1" x="' + (b.x + b.w - hs / 2) + '" y="' + (b.y + b.h - hs / 2) + '" width="' + hs + '" height="' + hs + '" fill="#fff" stroke="#0a7ea4" stroke-width="0.4" style="cursor:nwse-resize"/>';
+  }
+
+  // ---------- properties panel ----------
+  function fieldRow(label, html) { return '<div class="dsf"><label>' + label + '</label>' + html + '</div>'; }
+  function renderProps() {
+    var p = el$.props, e = S.sel && pick(S.sel);
+    if (!e) { p.innerHTML = '<p class="dshint">Select an item on the page to edit it, or add something from the toolbar.</p>'; return; }
+    var h = '';
+    if (e.type === 'text') {
+      h += fieldRow('Text', '<textarea id="dp_text" rows="3">' + esc(e.text) + '</textarea>');
+      h += fieldRow('Font', '<select id="dp_font">' + FONTS.map(function (f) { return '<option value="' + esc(f[1]) + '"' + (f[1] === e.font ? ' selected' : '') + '>' + f[0] + '</option>'; }).join('') + '</select>');
+      h += '<div class="dsrow">' + fieldRow('Size (pt)', '<input id="dp_size" type="number" min="4" max="400" step="0.5" value="' + Math.round(e.size * 10) / 10 + '">') +
+        fieldRow('Align', '<select id="dp_align"><option value="start"' + (e.align === 'start' ? ' selected' : '') + '>Left</option><option value="middle"' + (e.align === 'middle' ? ' selected' : '') + '>Center</option><option value="end"' + (e.align === 'end' ? ' selected' : '') + '>Right</option></select>') + '</div>';
+      h += '<div class="dsrow"><label class="dschk"><input id="dp_bold" type="checkbox"' + (e.bold ? ' checked' : '') + '> Bold</label><label class="dschk"><input id="dp_italic" type="checkbox"' + (e.italic ? ' checked' : '') + '> Italic</label></div>';
+    }
+    if (e.type === 'text' || e.type === 'rect' || e.type === 'ellipse') h += fieldRow('Color', '<input id="dp_fill" type="color" value="' + (/^#[0-9a-f]{6}$/i.test(e.fill) ? e.fill : '#000000') + '">');
+    if (e.type === 'line') h += fieldRow('Color', '<input id="dp_stroke" type="color" value="' + e.stroke + '">') + fieldRow('Thickness (mm)', '<input id="dp_sw" type="number" min="0.1" max="20" step="0.1" value="' + e.sw + '">');
+    if (e.type === 'rect' || e.type === 'ellipse') h += '<div class="dsrow">' + fieldRow('Outline', '<input id="dp_stroke" type="color" value="' + (e.stroke && e.stroke !== 'none' ? e.stroke : '#000000') + '">') + fieldRow('Outline (mm)', '<input id="dp_sw" type="number" min="0" max="20" step="0.1" value="' + (e.sw || 0) + '">') + '</div>';
+    if (e.type !== 'text' && e.type !== 'line') h += '<div class="dsrow">' + fieldRow('Width (mm)', '<input id="dp_w" type="number" step="0.5" value="' + Math.round(e.w * 10) / 10 + '">') + fieldRow('Height (mm)', '<input id="dp_h" type="number" step="0.5" value="' + Math.round(e.h * 10) / 10 + '">') + '</div>';
+    h += fieldRow('Opacity', '<input id="dp_op" type="range" min="0.1" max="1" step="0.05" value="' + (e.opacity == null ? 1 : e.opacity) + '">');
+    h += '<div class="dsrow">' + fieldRow('X (mm)', '<input id="dp_x" type="number" step="0.5" value="' + Math.round(e.x * 10) / 10 + '">') + fieldRow('Y (mm)', '<input id="dp_y" type="number" step="0.5" value="' + Math.round(e.y * 10) / 10 + '">') + '</div>';
+    h += '<div class="dsbtns"><button type="button" data-act="front">Bring forward</button><button type="button" data-act="back">Send back</button><button type="button" data-act="center">Center on page</button><button type="button" data-act="dup">Duplicate</button><button type="button" data-act="del" class="danger">Delete</button></div>';
+    p.innerHTML = h;
+    var bind = function (id, fn, ev) { var n = $(id); if (n) n.addEventListener(ev || 'input', function () { fn(n); }); };
+    var up = function (k, num) { return function (n) { var v = num ? parseFloat(n.value) : n.value; if (num && isNaN(v)) return; e[k] = v; render(); persist(); }; };
+    bind('dp_text', function (n) { e.text = n.value; render(); persist(); });
+    bind('dp_font', up('font')); bind('dp_align', up('align'), 'change'); bind('dp_size', up('size', true));
+    bind('dp_bold', function (n) { e.bold = n.checked; render(); persist(); }, 'change'); bind('dp_italic', function (n) { e.italic = n.checked; render(); persist(); }, 'change');
+    bind('dp_fill', up('fill')); bind('dp_stroke', up('stroke')); bind('dp_sw', up('sw', true)); bind('dp_w', up('w', true)); bind('dp_h', up('h', true)); bind('dp_op', up('opacity', true));
+    bind('dp_x', up('x', true)); bind('dp_y', up('y', true));
+    ['dp_text', 'dp_font', 'dp_size', 'dp_fill', 'dp_stroke', 'dp_sw', 'dp_w', 'dp_h', 'dp_op', 'dp_x', 'dp_y', 'dp_align', 'dp_bold', 'dp_italic'].forEach(function (id) { var n = $(id); if (n) n.addEventListener('change', function () { snapshot(); }); });
+    p.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { act(b.getAttribute('data-act')); }); });
+  }
+  function act(a) {
+    var e = S.sel && pick(S.sel); if (!e) return; var i = S.els.indexOf(e);
+    if (a === 'front' && i < S.els.length - 1) { S.els.splice(i, 1); S.els.splice(i + 1, 0, e); }
+    if (a === 'back' && i > 0) { S.els.splice(i, 1); S.els.splice(i - 1, 0, e); }
+    if (a === 'center') { var b = bbox(e.id); if (b) { e.x += S.w / 2 - (b.x + b.w / 2); } }
+    if (a === 'dup') { var c = JSON.parse(JSON.stringify(e)); c.id = nid(); c.x += 4; c.y += 4; S.els.push(c); S.sel = c.id; }
+    if (a === 'del') { S.els.splice(i, 1); S.sel = null; }
+    snapshot(); sync();
+  }
+  function sync(full) { render(); renderProps(); persist(); if (full) renderLayerNote(); }
+  function renderLayerNote() { if (el$.dims) el$.dims.textContent = S.w + ' × ' + S.h + ' mm, plus ' + BLEED + ' mm bleed'; }
+
+  // ---------- add items ----------
+  function add(e) { S.els.push(e); S.sel = e.id; snapshot(); sync(); }
+  function addText() { add(T('New text', S.w * 0.1, S.h * 0.4, Math.max(10, Math.min(S.w, S.h) * 0.06 / PT))); }
+  function addImage(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        // shrink big photos so the page stays light
+        var max = 1800, sc = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        var ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0, c.width, c.height);
+        var src = file.type === 'image/png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.9);
+        var w = S.w * 0.6, h = w * c.height / c.width; if (h > S.h * 0.8) { h = S.h * 0.8; w = h * c.width / c.height; }
+        add({ id: nid(), type: 'image', x: (S.w - w) / 2, y: (S.h - h) / 2, w: w, h: h, src: src, opacity: 1 });
+        if (!file._qualityWarned && Math.max(im.width, im.height) / (Math.max(w, h) / 25.4) < 150) $('dsMsg').textContent = 'This image is low resolution for its size and may print soft. Use a larger file if you can.';
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+
+  // ---------- pointer interaction ----------
+  function pt(ev) { var r = el$.svg.getBoundingClientRect(), vb = el$.svg.viewBox.baseVal; return { x: vb.x + (ev.clientX - r.left) / r.width * vb.width, y: vb.y + (ev.clientY - r.top) / r.height * vb.height }; }
+  function onDown(ev) {
+    var t = ev.target, p = pt(ev), id = t.getAttribute && t.getAttribute('data-id');
+    if (t.getAttribute && t.getAttribute('data-handle')) {
+      var e = pick(S.sel), b = bbox(e.id);
+      drag = { mode: 'resize', e: e, sx: p.x, sy: p.y, ow: e.w, oh: e.h, osize: e.size, bw: b.w, moved: false };
+    } else if (id) {
+      S.sel = id; var e2 = pick(id); drag = { mode: 'move', e: e2, sx: p.x, sy: p.y, ox: e2.x, oy: e2.y, moved: false }; renderProps(); drawSel();
+    } else { S.sel = null; renderProps(); drawSel(); return; }
+    el$.svg.setPointerCapture && el$.svg.setPointerCapture(ev.pointerId); ev.preventDefault();
+  }
+  function onMove(ev) {
+    if (!drag) return; var p = pt(ev), dx = p.x - drag.sx, dy = p.y - drag.sy, e = drag.e; drag.moved = true;
+    if (drag.mode === 'move') { e.x = drag.ox + dx; e.y = drag.oy + dy; }
+    else if (e.type === 'text') { e.size = Math.max(4, Math.min(400, drag.osize * (1 + dx / Math.max(drag.bw, 1)))); }
+    else if (e.type === 'line') { e.w = drag.ow + dx; e.h = drag.oh + dy; }
+    else if (e.type === 'image') { var r = drag.ow / drag.oh; e.w = Math.max(2, drag.ow + dx); e.h = e.w / r; }
+    else { e.w = Math.max(2, drag.ow + dx); e.h = Math.max(2, drag.oh + dy); }
+    render();
+  }
+  function onUp() { if (drag && drag.moved) { snapshot(); renderProps(); persist(); } drag = null; }
+
+  // ---------- export ----------
+  function rasterize(dpi, cb, mime) {
+    var W = S.w + 2 * BLEED, H = S.h + 2 * BLEED, k = dpi / 25.4;
+    var maxPx = 5200; var scale = Math.min(1, maxPx / (Math.max(W, H) * k)); k *= scale;
+    var c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k);
+    var im = new Image();
+    im.onload = function () { var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(im, 0, 0, c.width, c.height); cb(c, Math.round(25.4 * k)); };
+    im.onerror = function () { $('dsMsg').textContent = 'Could not create the file in this browser.'; };
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cleanSvg(true));
+  }
+  function fname(ext) { return 'connecta-print-' + S.size.id + '-' + S.w + 'x' + S.h + 'mm.' + ext; }
+  function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+  function exportPng() { rasterize(300, function (c, dpi) { c.toBlob(function (b) { download(b, fname('png')); $('dsMsg').textContent = 'PNG saved (about ' + dpi + ' dpi, with ' + BLEED + ' mm bleed).'; }, 'image/png'); }); }
+  function exportPdf() {
+    rasterize(300, function (c, dpi) {
+      var url = c.toDataURL('image/jpeg', 0.92), bin = atob(url.split(',')[1]), jpg = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+      var pw = ((S.w + 2 * BLEED) * 72 / 25.4).toFixed(2), ph = ((S.h + 2 * BLEED) * 72 / 25.4).toFixed(2);
+      var parts = [], offs = [], len = 0, enc = new TextEncoder();
+      function push(x) { var u = typeof x === 'string' ? enc.encode(x) : x; parts.push(u); len += u.length; }
+      function obj(n, body) { offs[n] = len; push(n + ' 0 obj\n'); push(body); push('\nendobj\n'); }
+      push('%PDF-1.4\n');
+      obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+      obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+      offs[4] = len; push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + c.width + ' /Height ' + c.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'); push(jpg); push('\nendstream\nendobj\n');
+      var cs = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /Im0 Do Q'; obj(5, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+      var xr = len; push('xref\n0 6\n0000000000 65535 f \n'); for (var n = 1; n <= 5; n++) push(('0000000000' + offs[n]).slice(-10) + ' 00000 n \n');
+      push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF');
+      download(new Blob(parts, { type: 'application/pdf' }), fname('pdf'));
+      $('dsMsg').textContent = 'PDF saved. It is a flat image at about ' + dpi + ' dpi with ' + BLEED + ' mm bleed.';
+    }, 'image/jpeg');
+  }
+  function useInOrder() {
+    if (!S.els.length) { $('dsMsg').textContent = 'Add something to the page first.'; return; }
+    rasterize(60, function (c) {
+      S.attached = { name: S.size.name, wMM: S.w, hMM: S.h, bleedMM: BLEED, items: S.els.length, thumb: c.toDataURL('image/jpeg', 0.7), at: new Date().toISOString() };
+      exportPdf();
+      close();
+      if (window.ConnectaStore && ConnectaStore.onDesignAttached) ConnectaStore.onDesignAttached(S.attached);
+    }, 'image/jpeg');
+  }
+
+  // ---------- build + open ----------
+  function build() {
+    if (built) return; built = true;
+    var root = $('dsRoot');
+    root.innerHTML =
+      '<div class="dsbar"><b class="dstitle">Design studio</b><label class="dssz">Size <select id="dsSize">' + SIZES.map(function (s) { return '<option value="' + s.id + '">' + s.name + (s.id === 'custom' ? '' : ' (' + s.w + '×' + s.h + ' mm)') + '</option>'; }).join('') + '</select></label>' +
+      '<span id="dsCustom" class="dscustom" style="display:none"><input id="dsCw" type="number" min="30" max="600" value="100" aria-label="Width mm"> × <input id="dsCh" type="number" min="30" max="600" value="100" aria-label="Height mm"> mm</span>' +
+      '<span class="dsspace"></span><button type="button" id="dsUndo">Undo</button><button type="button" id="dsPng">Download PNG</button><button type="button" id="dsPdf">Download PDF</button><button type="button" id="dsUse" class="primary">Use in my order</button><button type="button" class="dsclose" id="dsClose" aria-label="Close design studio">&times;</button></div>' +
+      '<div class="dsbody"><aside class="dsside"><h4>Add</h4><div class="dstools"><button type="button" data-add="text">Text</button><button type="button" data-add="rect">Box</button><button type="button" data-add="ellipse">Circle</button><button type="button" data-add="line">Line</button><button type="button" id="dsImgBtn">Image</button></div><input type="file" id="dsImg" accept="image/*" hidden>' +
+      '<h4>Start from</h4><div class="dstools" id="dsTpl"></div><h4>Page</h4><label class="dschk"><input type="checkbox" id="dsTrim" checked> Show trim and bleed guides</label><p class="dshint" id="dsDims"></p>' +
+      '<p class="dshint">Pink dashes mark the final cut. Keep important text inside them. Blue is the bleed: let backgrounds run to it.</p></aside>' +
+      '<main class="dsmain"><div class="dsstage"><svg id="dsSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Design canvas"></svg></div><p class="dsmsg" id="dsMsg" role="status"></p></main>' +
+      '<aside class="dsprops" id="dsProps"></aside></div>';
+    el$.svg = $('dsSvg'); el$.props = $('dsProps'); el$.dims = $('dsDims');
+    var tpl = $('dsTpl'); TEMPLATES.forEach(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t[0]; b.onclick = function () { if (S.els.length && !confirm('Replace your current design with this template?')) return; applyTemplate(t[1]); }; tpl.appendChild(b); });
+    var cb = document.createElement('button'); cb.type = 'button'; cb.textContent = 'Business card'; cb.onclick = function () { if (S.els.length && !confirm('Replace your current design with this template?')) return; applyTemplate(CARD_TPL[1]); }; tpl.appendChild(cb);
+
+    $('dsSize').onchange = function () { var s = SIZES.filter(function (x) { return x.id === this.value; }, this)[0]; setSize(s); };
+    ['dsCw', 'dsCh'].forEach(function (id) { $(id).onchange = function () { setSize(SIZES[4], parseFloat($('dsCw').value), parseFloat($('dsCh').value)); }; });
+    $('dsUndo').onclick = undo; $('dsPng').onclick = exportPng; $('dsPdf').onclick = exportPdf; $('dsUse').onclick = useInOrder; $('dsClose').onclick = close;
+    $('dsTrim').onchange = function () { S.showTrim = this.checked; render(); };
+    $('dsImgBtn').onclick = function () { $('dsImg').click(); }; $('dsImg').onchange = function () { addImage(this.files[0]); this.value = ''; };
+    document.querySelectorAll('[data-add]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-add'), s = Math.min(S.w, S.h);
+        if (k === 'text') addText(); if (k === 'rect') add(R(S.w * 0.2, S.h * 0.2, s * 0.4, s * 0.25, MAG)); if (k === 'ellipse') add(E(S.w * 0.3, S.h * 0.3, s * 0.3, s * 0.3, CY));
+        if (k === 'line') add(L(S.w * 0.1, S.h * 0.5, S.w * 0.8, 0, INK, 0.6));
+      };
+    });
+    el$.svg.addEventListener('pointerdown', onDown); el$.svg.addEventListener('pointermove', onMove); el$.svg.addEventListener('pointerup', onUp); el$.svg.addEventListener('pointercancel', onUp);
+    root.addEventListener('keydown', function (ev) {
+      var tag = (ev.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); undo(); return; }
+      var e = S.sel && pick(S.sel); if (!e) return;
+      if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); act('del'); return; }
+      var d = ev.shiftKey ? 5 : 1, m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[ev.key];
+      if (m) { ev.preventDefault(); e.x += m[0]; e.y += m[1]; render(); renderProps(); persist(); }
+    });
+  }
+  function setSize(s, w, h) {
+    var nw = s.id === 'custom' ? Math.max(30, Math.min(600, w || S.w)) : s.w, nh = s.id === 'custom' ? Math.max(30, Math.min(600, h || S.h)) : s.h;
+    var kx = nw / S.w, ky = nh / S.h, k = Math.min(kx, ky);
+    S.els.forEach(function (e) { e.x *= kx; e.y *= ky; if (e.w != null) { e.w *= kx; e.h *= ky; } if (e.type === 'text') e.size *= k; if (e.sw) e.sw *= k; });
+    S.size = s; S.w = nw; S.h = nh; $('dsCustom').style.display = s.id === 'custom' ? 'inline' : 'none'; $('dsSize').value = s.id; snapshot(); sync(true);
+  }
+  function open(startSizeId) {
+    build();
+    var root = $('stDesign'); root.classList.add('on'); document.body.style.overflow = 'hidden';
+    if (!S.hist.length) {
+      var saved = null; try { saved = JSON.parse(localStorage.getItem('cp_design_v1') || 'null'); } catch (e) {}
+      if (saved && saved.els && saved.els.length) { S.els = saved.els; S.w = saved.w; S.h = saved.h; S.uid = saved.uid || 1000; S.size = SIZES.filter(function (s) { return s.id === saved.size; })[0] || SIZES[1]; $('dsSize').value = S.size.id; $('dsMsg').textContent = 'Your last design was restored.'; }
+      else { var s0 = SIZES.filter(function (s) { return s.id === (startSizeId || 'a5'); })[0]; S.size = s0; S.w = s0.w; S.h = s0.h; $('dsSize').value = s0.id; S.els = TEMPLATES[1][1](S.w, S.h); }
+      snapshot();
+    }
+    sync(true); $('dsClose').focus();
+  }
+  function close() { $('stDesign').classList.remove('on'); if (!document.querySelector('.stov.on')) document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('stDesign').classList.contains('on') && !/input|textarea|select/i.test(e.target.tagName)) close(); });
+  document.querySelectorAll('[data-design]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(b.getAttribute('data-design') || undefined); }); });
+
+  window.ConnectaDesign = { open: open, close: close, get attached() { return S.attached; }, clearAttached: function () { S.attached = null; } };
+})();
+
 </script>
 </body>
 </html>
